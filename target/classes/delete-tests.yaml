@@ -1,0 +1,8 @@
+posts:
+  - testName: "Delete post"
+    userId: 2
+    expectedStatus: 200
+
+  - testName: "Delete post on invalid id"
+    userId: 0
+    expectedStatus: 404

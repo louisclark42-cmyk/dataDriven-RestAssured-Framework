@@ -6,6 +6,7 @@ import org.example.pojo.Post;
 import org.example.utilities.ReqSpecBuilders;
 import org.example.utilities.ResSpecBuilders;
 import org.testng.Assert;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 public class CreatePosts {
@@ -79,5 +80,22 @@ public class CreatePosts {
     Assert.assertEquals(createPostNoUser.getTitle(), "My First Post");
     Assert.assertEquals(createPostNoUser.getBody(), "Here is my first post");
   }
+
+  @Test
+  @Description("Create a Post with No User")
+  @Feature("Create Posts")
+  public void createPostNoTitles() {
+    Post noTitlePost = new Post();
+    noTitlePost.setUserId(3);
+    noTitlePost.setBody("This post has no title");
+    Post createPostNoTitle=ReqSpecBuilders.createPostReq(noTitlePost)
+            .when().post("/posts")
+            .then().spec(ResSpecBuilders.resCreated()).extract().response().as(Post.class);
+    Assert.assertEquals(createPostNoTitle.getTitle(), "");
+
+  }
 }
+
+
+
 

@@ -1,6 +1,5 @@
 package org.example.utilities;
 
-import org.example.pojo.Post;
 
 public class GetDetails {
 

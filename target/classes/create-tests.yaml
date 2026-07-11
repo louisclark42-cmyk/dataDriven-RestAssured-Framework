@@ -1,0 +1,35 @@
+posts:
+  - testName: "Create post with all fields"
+    title: "My First Post"
+    body: "Here is my first post"
+    userId: 2
+    expectedId: 101
+    expectedStatus: 201
+
+  - testName: "Create post without title"
+    title: null
+    body: "Here is my first post"
+    userId: 2
+    expectedId: 101
+    expectedStatus: 201
+
+  - testName: "Create post without body"
+    title: "My First Post"
+    body: null
+    userId: 2
+    expectedId: 101
+    expectedStatus: 201
+
+  - testName: "Create post without userId"
+    title: "My First Post"
+    body: "Here is my first post"
+    userId: 0
+    expectedId: 101
+    expectedStatus: 201
+
+  - testName: "Create post with long title"
+    title: "This is a very long title that tests how the API handles lengthy text inputs for post titles in the system"
+    body: "Test body"
+    userId: 1
+    expectedId: 101
+    expectedStatus: 201
